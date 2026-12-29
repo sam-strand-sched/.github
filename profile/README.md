@@ -7,7 +7,7 @@
 
 | Репозиторий | Что внутри |
 |---|---|
-| [`sched`](https://github.com/Sam-Strand-org/sched) | Rust workspace: `sched-core` (ядро), `sched-cli` (`schedd`), далее `sched-store`, `sched-runtime`, `sched-api`, `bindings/sched-wasm`, `protocol/`, `ui/` |
+| [`sched`](https://github.com/sam-strand-sched/sched) | Rust workspace: `sched-core` (ядро), `sched-cli` (`schedd`), далее `sched-store`, `sched-runtime`, `sched-api`, `bindings/sched-wasm`, `protocol/`, `ui/` |
 
 Остальные репозитории (`sched-spec`, `sched-wasm`, `sched-python`, `sched-ui`)
 появятся после стабилизации контракта — см. `docs/distribution.md` в `sched`.
