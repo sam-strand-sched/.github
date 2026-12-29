@@ -1,24 +1,40 @@
 # Планировщик расписаний (sched)
 
 Переиспользуемый планировщик: строгий протокол расписаний и движок вычисления
-срабатываний (`next` / `between` / `prev`), независимый от языка и среды.
+срабатываний (`next` / `prev` / `between` / `count` / `analyze`), независимый от
+языка и среды.
 
 ## Репозитории
 
 | Репозиторий | Что внутри |
 |---|---|
-| [`sched`](https://github.com/sam-strand-sched/sched) | Rust: `sched-core` (ядро: правила, `next`/`prev`/`between`/`count`/`analyze`), `sched-store` (состояние), `sched-cli` (бинарник `schedd`: `validate`, `ipc`, `run`) |
-| [`sched-python`](https://github.com/sam-strand-sched/sched-python) | Python-модуль `sched` (только stdlib): `plan` → `await next`, аналитика по правилу; работает через `schedd ipc` |
-| [`sched-ui`](https://github.com/sam-strand-sched/sched-ui) | Vue-пикер расписаний (календарь, дни/времена, cron-режимы) и предпросмотр поверх WASM-ядра |
+| [`sched-spec`](https://github.com/sam-strand-sched/sched-spec) | **Контракт**: протокол v1 (`spec/protocol.md`), JSON Schema правила, 87 ручных векторов и 2000 эталонных ответов (`golden/cases.jsonl`) |
+| [`sched-python`](https://github.com/sam-strand-sched/sched-python) | Нативное ядро и планировщик на Python (только stdlib, без бинарников): `plan` → `await next`, состояние в JSON-файле, аналитика по правилу |
+| [`sched-ui`](https://github.com/sam-strand-sched/sched-ui) | Vue-пикер расписаний (календарь `vue-datepicker`, дни/времена, cron-режимы) и предпросмотр с нативным JS-ядром (`src/sched/core.js`) |
+| [`sched`](https://github.com/sam-strand-sched/sched) | **Архив**: прежняя Rust-реализация (ядро, `schedd`, wasm). Не поддерживается; именно ею сгенерирован золотой корпус |
 
-Дальше по плану: `sched-spec` (JSON Schema и conformance-векторы), `calendar`
-(производственный, с переносами) и `rrule`. См. `docs/distribution.md` в `sched`.
+Дальше по плану: `calendar` (производственный, с переносами) и `rrule`.
 
 В реестры (PyPI / npm / crates.io) ничего не публикуется — только git.
 
 ## Принципы
 
-- Ядро (`sched-core`) — чистое вычисление: без БД, таймеров и сети.
-- Временная модель — конфигурация экземпляра движка, а не аргумент вызова.
-- JS/браузер получает ядро через WASM, а не через отдельную реализацию.
-- Совместимость реализаций доказывают общие conformance-векторы.
+- **Контракт — спецификация, а не один из языков.** Поведение задаёт
+  `sched-spec`: протокол + эталонные ответы. Реализация считается правильной,
+  если проходит векторы и золотой корпус.
+- **Каждый язык — нативный.** Python на Python, браузер на JS. Никаких
+  бинарников-прослоек и никакого wasm: `sched-python` не требует ничего, кроме
+  интерпретатора, `sched-ui` — только бандл.
+- Ядро — чистое вычисление: без БД, таймеров и сети.
+- Временная модель — наивное локальное серверное время; пояс — свойство
+  окружения, а не расписания.
+- Совместимость реализаций доказывают общие векторы и золотой корпус:
+  `node src/sched/conformance.mjs` и `python3 tests/test_conformance.py` гоняют
+  один и тот же набор.
+
+## Что проверено на момент отказа от Rust
+
+| Реализация | Векторы | Золотой корпус |
+|---|---|---|
+| Python (`sched-python`) | 86/86 | 2000/2000 |
+| JavaScript (`sched-ui`, `core.js`) | 86/86 | 2000/2000 |
