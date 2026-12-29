@@ -7,10 +7,13 @@
 
 | Репозиторий | Что внутри |
 |---|---|
-| [`sched`](https://github.com/sam-strand-sched/sched) | Rust workspace: `sched-core` (ядро), `sched-cli` (`schedd`), далее `sched-store`, `sched-runtime`, `sched-api`, `bindings/sched-wasm`, `protocol/`, `ui/` |
+| [`sched`](https://github.com/sam-strand-sched/sched) | Rust: `sched-core` (ядро: правила, `next`/`prev`/`between`/`count`/`analyze`), `sched-store` (состояние), `sched-cli` (бинарник `schedd`: `validate`, `ipc`, `run`) |
+| [`sched-python`](https://github.com/sam-strand-sched/sched-python) | Python-модуль `sched` (только stdlib): `plan` → `await next`, аналитика по правилу; работает через `schedd ipc` |
 
-Остальные репозитории (`sched-spec`, `sched-wasm`, `sched-python`, `sched-ui`)
-появятся после стабилизации контракта — см. `docs/distribution.md` в `sched`.
+Дальше по плану: `sched-ui` (Vue-пикер), `sched-wasm` (ядро для браузера).
+См. `docs/distribution.md` в `sched`.
+
+В реестры (PyPI / npm / crates.io) ничего не публикуется — только git.
 
 ## Принципы
 
